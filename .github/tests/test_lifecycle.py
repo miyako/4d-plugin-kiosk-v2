@@ -732,12 +732,12 @@ class WiringTests(unittest.TestCase):
         self.assertEqual(workflow.count("uses: actions/checkout@v4"), 3)
         self.assertEqual(workflow.count("ref: ${{ github.sha }}"), 3)
         self.assertIn("group: release-publication\n  cancel-in-progress: false", workflow)
-        self.assertIn("needs: [version, build-windows]", workflow)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", workflow)
         self.assertIn("needs: version", workflow)
         self.assertEqual(workflow.count("GH_TOKEN: ${{ github.token }}"), 2)
         gates = [
-            "release.py preflight", "build x64", "upload windows binaries",
-            "download windows binaries", "import Developer ID certificate",
+            "release.py preflight", "build x64", "upload unsigned windows binary",
+            "download signed windows binary", "import Developer ID certificate",
             "store notarytool credentials", "build macOS plugin (universal)",
             "verify universal binary", "merge Windows binaries into the bundle",
             "- name: codesign", "package, notarize & staple", "release.py publish",

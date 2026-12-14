@@ -506,7 +506,7 @@ class NativeConfigurationTests(unittest.TestCase):
 
     def test_windows_artifact_uses_exact_canonical_product_path(self):
         upload = re.search(
-            r"      - name: upload windows binaries\n(.*?)(?=\n  build-macos:)",
+            r"      - name: upload unsigned windows binary\n(.*?)(?=\n  sign-windows:)",
             WORKFLOW, re.DOTALL,
         )
         self.assertIsNotNone(upload)
